@@ -46,10 +46,17 @@ function Weather() {
       "Venezuela",
     ];
 
-    countries.forEach((country) => {
+    countries.forEach((country, index) => {
       const option = document.createElement("option");
+
       option.value = country;
-      option.textContent = country;
+      option.textContent = country || "Indique el país";
+
+      if (index === 0) {
+        option.disabled = true;
+        option.selected = true;
+      }
+
       select.appendChild(option);
     });
 
@@ -227,11 +234,12 @@ function Weather() {
             <select
               className="w-[80%] bg-black/40 text-white text-lg rounded-md border border-white/30 outline-none py-2"
               id="country"
+              required
             ></select>
 
             <input
               type="submit"
-              value="Get Weather"
+              value="Ver Clima"
               className="submit w-[90%] bg-[#70c1b3] text-black font-semibold text-lg rounded-xl py-3 cursor-pointer 
               hover:translate-y-[-2px] hover:scale-105 hover:bg-[#ffe066] hover:shadow-lg transition-all duration-300"
             />
