@@ -3,7 +3,7 @@ import img_font from "../img/weather.jpg";
 
 function Weather() {
   useEffect(() => {
-    const result = document.getElementById("result");
+    // const result = document.getElementById("result");
     const form = document.getElementById("getWeather");
     const nameCity = document.getElementById("city");
     const select = document.getElementById("country");
