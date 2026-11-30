@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "./Weather.css";
 import img_font from "../img/weather.jpg";
 
 function Weather() {
@@ -145,71 +146,49 @@ function Weather() {
   }, []);
 
   return (
-    <div className="relative w-full h-screen overflow-hidden font-[Ubuntu] text-white">
-      {/* Fondo difuminado */}
+    <div className="weather-app">
+      {/* Fondo */}
       <div
-        className="absolute inset-0 bg-cover bg-center brightness-[0.7] blur-[4px]"
-        style={{
-          backgroundImage: `url(${img_font})`,
-        }}
-      ></div>
+        className="weather-background"
+        style={{ backgroundImage: `url(${img_font})` }}
+      />
 
-      {/* Gradiente oscuro encima */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1e1f26]/80 to-[#2a2d3e]/80"></div>
+      <div className="weather-overlay" />
 
       {/* Contenido principal */}
-      <main className="relative z-10 flex flex-col md:flex-row justify-center items-center w-full h-full px-4 md:px-8 py-6 text-center animate-fadeIn">
-        <section
-          className="flex flex-col md:flex-row gap-6 w-full max-w-5xl bg-white/25 backdrop-blur-xl border border-white/40 rounded-2xl shadow-2xl 
-          p-6 sm:p-8 md:p-10 transition-all duration-500"
-        >
+      <main className="weather-main">
+        <section className="weather-card">
           {/* Columna izquierda */}
-          <div className="flex flex-col justify-center items-center gap-4 w-full md:w-1/2">
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-white drop-shadow-lg">
-              Buscador del Clima
-            </h1>
+          <div className="weather-column">
+            <h1 className="weather-title">Buscador del Clima</h1>
 
-            <div
-              id="result"
-              className="flex flex-col items-center justify-center gap-3 w-full text-center"
-            >
-              <p className="font-light text-sm sm:text-base opacity-90">
-                Agregue ciudad y país
-              </p>
-              <h5
-                id="cityName"
-                className="font-semibold text-xl sm:text-2xl md:text-3xl text-white/90"
-              >
+            <div id="result" className="weather-result">
+              <p className="weather-description">Agregue ciudad y país</p>
+
+              <h5 id="cityName" className="weather-city">
                 Clima de -------
               </h5>
 
-              {/* Imagen clima */}
-              <div className="flex justify-center items-center w-full h-20 md:h-28">
+              {/* Imagen del clima */}
+              <div className="weather-icon-container">
                 <img
                   id="cityImg"
                   src="https://www.gstatic.com/weather/conditions/v1/svg/drizzle_light.svg"
-                  alt="icono por defecto"
-                  className="w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 object-contain transition-transform duration-300 hover:scale-105 drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]"
+                  alt="Icono del clima"
+                  className="weather-icon"
                 />
               </div>
 
               {/* Temperaturas */}
-              <h2
-                id="cityTemp"
-                className="font-[Jersey_10] text-5xl sm:text-6xl md:text-8xl font-bold text-[#f67280] animate-pulse"
-              >
+              <h2 id="cityTemp" className="weather-temperature">
                 --°C
               </h2>
-              <p
-                id="cityMaxTemp"
-                className="font-[Jersey_10] text-3xl md:text-4xl text-yellow-300"
-              >
+
+              <p id="cityMaxTemp" className="weather-max">
                 Max: --°C
               </p>
-              <p
-                id="cityMinTemp"
-                className="font-[Jersey_10] text-3xl md:text-4xl text-blue-300"
-              >
+
+              <p id="cityMinTemp" className="weather-min">
                 Min: --°C
               </p>
             </div>
@@ -220,29 +199,19 @@ function Weather() {
             action=""
             method="POST"
             id="getWeather"
-            className="w-full md:w-1/2 flex flex-col justify-center items-center gap-5"
+            className="weather-form"
           >
             <input
-              className="w-[90%] bg-black/40 text-white text-lg sm:text-xl md:text-2xl rounded-xl py-2 ps-3 text-center outline-none border border-white/30 backdrop-blur-md
-              focus:border-[#70c1b3] focus:scale-105 transition-all duration-300 placeholder:text-white/70"
               type="text"
               name="city"
               id="city"
               placeholder="Indique la ciudad"
+              className="weather-input"
             />
 
-            <select
-              className="w-[80%] bg-black/40 text-white text-lg rounded-md border border-white/30 outline-none py-2"
-              id="country"
-              required
-            ></select>
+            <select id="country" required className="weather-select" />
 
-            <input
-              type="submit"
-              value="Ver Clima"
-              className="submit w-[90%] bg-[#70c1b3] text-black font-semibold text-lg rounded-xl py-3 cursor-pointer 
-              hover:translate-y-[-2px] hover:scale-105 hover:bg-[#ffe066] hover:shadow-lg transition-all duration-300"
-            />
+            <input type="submit" value="Ver Clima" className="weather-submit" />
           </form>
         </section>
       </main>

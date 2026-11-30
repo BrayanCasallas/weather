@@ -1,0 +1,345 @@
+/* =========================================
+   WEATHER APP - ESTILOS PROPIOS
+   Reemplazo de Tailwind CSS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.weather-app {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  color: white;
+  font-family: "Ubuntu", sans-serif;
+}
+
+/* Fondo */
+.weather-background {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  filter: brightness(0.7) blur(4px);
+  transform: scale(1.03);
+}
+
+.weather-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(30 31 38 / 80%),
+    rgb(42 45 62 / 80%)
+  );
+}
+
+/* Contenido principal */
+.weather-main {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 16px;
+  text-align: center;
+  animation: fadeIn 0.7s ease;
+}
+
+/* Tarjeta */
+.weather-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1024px;
+  padding: 24px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 25%);
+  box-shadow: 0 20px 35px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(20px);
+  transition: all 0.5s ease;
+}
+
+/* Columnas */
+.weather-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.weather-title {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 35%);
+}
+
+.weather-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  text-align: center;
+}
+
+.weather-description {
+  font-size: 0.875rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+.weather-city {
+  color: rgb(255 255 255 / 90%);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Icono del clima */
+.weather-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 80px;
+}
+
+.weather-icon {
+  display: none;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgb(255 255 255 / 40%));
+  transition: transform 0.3s ease;
+}
+
+.weather-icon:hover {
+  transform: scale(1.05);
+}
+
+/* Temperaturas */
+.weather-temperature {
+  color: #f67280;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 3rem;
+  font-weight: bold;
+  animation: pulse 2s infinite;
+}
+
+.weather-max {
+  color: #fde047;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 1.875rem;
+}
+
+.weather-min {
+  color: #93c5fd;
+  font-family: "Jersey 10", sans-serif;
+  font-size: 1.875rem;
+}
+
+/* Formulario */
+.weather-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.weather-input {
+  width: 90%;
+  padding: 8px 12px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 12px;
+  outline: none;
+  background: rgb(0 0 0 / 40%);
+  color: white;
+  font-size: 1.125rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.weather-input::placeholder {
+  color: rgb(255 255 255 / 70%);
+}
+
+.weather-input:focus {
+  border-color: #70c1b3;
+  transform: scale(1.05);
+}
+
+.weather-select {
+  width: 80%;
+  padding: 8px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 6px;
+  outline: none;
+  background: rgb(0 0 0 / 40%);
+  color: white;
+  font-size: 1.125rem;
+}
+
+.weather-select option {
+  background: #2a2d3e;
+  color: white;
+}
+
+/* Botón */
+.weather-submit {
+  width: 90%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #70c1b3;
+  color: black;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.weather-submit:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: #ffe066;
+  box-shadow: 0 10px 18px rgb(0 0 0 / 20%);
+}
+
+/* Mensajes */
+.alert-message {
+  margin-top: 8px;
+  color: #f87171;
+  font-size: 0.95rem;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* Tablets y pantallas medianas */
+@media (min-width: 640px) {
+  .weather-main {
+    padding: 24px 32px;
+  }
+
+  .weather-card {
+    padding: 32px;
+  }
+
+  .weather-title {
+    font-size: 1.875rem;
+  }
+
+  .weather-description {
+    font-size: 1rem;
+  }
+
+  .weather-city {
+    font-size: 1.5rem;
+  }
+
+  .weather-icon {
+    width: 96px;
+    height: 96px;
+  }
+
+  .weather-temperature {
+    font-size: 3.75rem;
+  }
+
+  .weather-input {
+    font-size: 1.25rem;
+  }
+}
+
+/* Escritorio y tablets horizontales */
+@media (min-width: 768px) {
+  .weather-card {
+    flex-direction: row;
+    align-items: stretch;
+    padding: 40px;
+  }
+
+  .weather-column,
+  .weather-form {
+    width: 50%;
+  }
+
+  .weather-title {
+    font-size: 2.25rem;
+  }
+
+  .weather-city {
+    font-size: 1.875rem;
+  }
+
+  .weather-icon-container {
+    height: 112px;
+  }
+
+  .weather-icon {
+    width: 128px;
+    height: 128px;
+  }
+
+  .weather-temperature {
+    font-size: 5.5rem;
+  }
+
+  .weather-max,
+  .weather-min {
+    font-size: 2.25rem;
+  }
+
+  .weather-input {
+    font-size: 1.5rem;
+  }
+}
+
+/* Móviles pequeños */
+@media (max-width: 380px) {
+  .weather-card {
+    padding: 18px;
+  }
+
+  .weather-title {
+    font-size: 1.3rem;
+  }
+
+  .weather-temperature {
+    font-size: 2.5rem;
+  }
+}
